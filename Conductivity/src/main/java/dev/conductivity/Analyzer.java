@@ -1,9 +1,11 @@
 package dev.conductivity;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.ChatFormatting;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -17,24 +19,27 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class Analyzer {
     private Analyzer() {
     }
 
     public static void analyzeBlock(ServerPlayer player, Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        title(player, "=== Анализ блока ===");
-        line(player, "Название: ", state.getBlock().getName());
+        List<Component> lines = new ArrayList<>();
+        lines.add(line("Название: ", state.getBlock().getName()));
 
         Identifier biome = level.getBiome(pos).unwrapKey().map(key -> key.identifier()).orElse(null);
         if (biome != null) {
-            line(player, "Биом: ", Component.translatable(
-                    "biome." + biome.getNamespace() + "." + biome.getPath()));
+            lines.add(line("Биом: ", Component.translatable(
+                    "biome." + biome.getNamespace() + "." + biome.getPath())));
         }
-        line(player, "Инструмент: ", tool(state));
+        lines.add(line("Инструмент: ", tool(state)));
 
         for (Property.Value<?> value : state.getValues().toList()) {
-            line(player, propertyName(value.property().getName()).getString() + ": ", propertyValue(value));
+            lines.add(line(propertyName(value.property().getName()).getString() + ": ", propertyValue(value)));
         }
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -44,35 +49,46 @@ public final class Analyzer {
                 ItemStack stack = container.getItem(i);
                 if (stack.isEmpty()) continue;
                 empty = false;
-                line(player, "Содержимое: ", Component.literal(
-                        stack.getItemName().getString() + " x" + stack.getCount()));
+                lines.add(line("Содержимое: ", Component.literal(
+                        stack.getItemName().getString() + " x" + stack.getCount())));
             }
-            if (empty) text(player, "Контейнер пуст", ChatFormatting.GRAY);
+            if (empty) lines.add(Component.literal("Контейнер пуст").withStyle(ChatFormatting.GRAY));
         }
 
         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
-        description(player, Descriptions.get(id));
+        int descriptionLine = lines.size();
+        String description = Descriptions.get(id);
+        boolean missing = description == null;
+        if (missing) {
+            lines.add(Component.literal("Описания нету").withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            lines.add(line("Описание: ", Component.literal(description)));
+        }
+
+        ServerPlayNetworking.send(player, new AnalysisPayload("block", NbtUtils.writeBlockState(state), null,
+                Component.literal("Анализ блока").withStyle(ChatFormatting.GOLD),
+                lines, descriptionLine, missing));
     }
 
     public static void analyzeEntity(ServerPlayer player, LivingEntity entity) {
-        title(player, "=== Анализ существа ===");
-        line(player, "Существо: ", entity.getName());
-        line(player, "Тип: ", Component.literal(
-                BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString()));
-        line(player, "Здоровье: ", Component.literal(
-                entity.getHealth() + " / " + entity.getMaxHealth()));
+        List<Component> lines = new ArrayList<>();
+        lines.add(line("Существо: ", entity.getName()));
+        lines.add(line("Тип: ", Component.literal(
+                BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString())));
+        lines.add(line("Здоровье: ", Component.literal(
+                entity.getHealth() + " / " + entity.getMaxHealth())));
 
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = entity.getItemBySlot(slot);
             if (!stack.isEmpty()) {
-                line(player, "Экипировка: ", Component.literal(
-                        slot.getName() + ": " + stack.getItemName().getString()));
+                lines.add(line("Экипировка: ", Component.literal(
+                        slot.getName() + ": " + stack.getItemName().getString())));
             }
         }
         for (var effect : entity.getActiveEffects()) {
-            line(player, "Эффект: ", Component.literal(
+            lines.add(line("Эффект: ", Component.literal(
                     effect.getEffect().value().getDisplayName().getString()
-                            + " (" + effect.getDuration() + " т.)"));
+                            + " (" + effect.getDuration() + " т.)")));
         }
 
         if (entity instanceof Player target) {
@@ -80,20 +96,36 @@ public final class Analyzer {
             for (int i = 0; i < inventory.getContainerSize(); i++) {
                 ItemStack stack = inventory.getItem(i);
                 if (!stack.isEmpty()) {
-                    line(player, "Инвентарь: ", Component.literal(
-                            stack.getItemName().getString() + " x" + stack.getCount()));
+                    lines.add(line("Инвентарь: ", Component.literal(
+                            stack.getItemName().getString() + " x" + stack.getCount())));
                 }
             }
-            line(player, "Голод: ", Component.literal(target.getFoodData().getFoodLevel() + " / 20"));
+            lines.add(line("Голод: ", Component.literal(target.getFoodData().getFoodLevel() + " / 20")));
             if (target instanceof ServerPlayer serverPlayer) {
                 var respawn = serverPlayer.getRespawnConfig().respawnData();
-                line(player, "Точка спавна: ", Component.literal(
-                        respawn.dimension().identifier() + " " + respawn.pos().toShortString()));
+                lines.add(line("Точка спавна: ", Component.literal(
+                        respawn.dimension().identifier() + " " + respawn.pos().toShortString())));
             }
         }
 
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
-        description(player, Descriptions.get(id));
+        int descriptionLine = lines.size();
+        String description = Descriptions.get(id);
+        boolean missing = description == null;
+        if (missing) {
+            lines.add(Component.literal("Описания нету").withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            lines.add(line("Описание: ", Component.literal(description)));
+        }
+
+        Component title = Component.literal(entity instanceof Player ? "Анализ игрока" : "Анализ существа")
+                .withStyle(ChatFormatting.GOLD);
+        ServerPlayNetworking.send(player, new AnalysisPayload("entity", null, entity.getUUID(),
+                title, lines, descriptionLine, missing));
+    }
+
+    private static Component line(String label, Component value) {
+        return Component.literal(label).append(value);
     }
 
     private static Component tool(BlockState state) {
@@ -131,25 +163,5 @@ public final class Analyzer {
             case "bottom" -> Component.literal("Низ");
             default -> Component.literal(value.valueName());
         };
-    }
-
-    private static void description(ServerPlayer player, String description) {
-        if (description == null) {
-            text(player, "Описания нету", ChatFormatting.DARK_GRAY);
-        } else {
-            line(player, "Описание: ", Component.literal(description));
-        }
-    }
-
-    private static void title(ServerPlayer player, String value) {
-        player.sendSystemMessage(Component.literal(value).withStyle(ChatFormatting.GOLD));
-    }
-
-    private static void line(ServerPlayer player, String label, Component value) {
-        player.sendSystemMessage(Component.literal(label).append(value));
-    }
-
-    private static void text(ServerPlayer player, String value, ChatFormatting formatting) {
-        player.sendSystemMessage(Component.literal(value).withStyle(formatting));
     }
 }
