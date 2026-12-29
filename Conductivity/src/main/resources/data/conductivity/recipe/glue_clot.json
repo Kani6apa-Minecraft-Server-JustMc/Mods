@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CSC",
+    "CHC",
+    "CSC"
+  ],
+  "key": {
+    "C": "minecraft:clay_ball",
+    "S": "minecraft:slime_ball",
+    "H": "minecraft:honey_bottle"
+  },
+  "result": {
+    "count": 6,
+    "id": "conductivity:glue_clot"
+  }
+}

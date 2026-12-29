@@ -1,0 +1,9 @@
+{
+  "item.conductivity.function_cell": "Ячейка функции",
+  "item.conductivity.glue_clot": "Сгусток клея",
+  "item.conductivity.particle_analyzer": "Анализатор частиц",
+  "item.conductivity.sound_effect_module": "Модуль «Звукоэффект»",
+  "block.conductivity.actformator": "Актформатор",
+  "block.conductivity.glue_patch": "Клей",
+  "effect.conductivity.sticky": "Клейкий"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "  R",
+    "II ",
+    "BI "
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone_torch"
+  },
+  "result": {
+    "id": "conductivity:particle_analyzer"
+  }
+}

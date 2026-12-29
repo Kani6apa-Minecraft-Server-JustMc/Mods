@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "conductivity:block/actformator_front",
+    "side": "conductivity:block/actformator_side",
+    "top": "conductivity:block/actformator_side"
+  }
+}

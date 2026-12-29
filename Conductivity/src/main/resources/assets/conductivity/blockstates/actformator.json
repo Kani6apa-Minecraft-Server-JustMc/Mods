@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=south": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=west": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    }
+  }
+}
