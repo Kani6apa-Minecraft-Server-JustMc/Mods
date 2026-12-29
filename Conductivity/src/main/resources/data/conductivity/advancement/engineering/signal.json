@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {},
+      "trigger": "conductivity:redstone_signal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.signal.description"
+    },
+    "icon": {
+      "id": "minecraft:lever"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.signal.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/root"
+}

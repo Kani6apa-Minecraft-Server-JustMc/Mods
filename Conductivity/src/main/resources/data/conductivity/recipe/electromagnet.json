@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RCR",
+    "CMC",
+    "RCR"
+  ],
+  "key": {
+    "R": "minecraft:redstone_torch",
+    "C": "minecraft:iron_chain",
+    "M": "minecraft:lodestone"
+  },
+  "result": {
+    "id": "conductivity:electromagnet"
+  }
+}

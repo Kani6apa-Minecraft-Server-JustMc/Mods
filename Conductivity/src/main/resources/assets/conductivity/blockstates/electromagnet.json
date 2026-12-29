@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "conductivity:block/electromagnet"
+    },
+    "powered=true": {
+      "model": "conductivity:block/electromagnet_powered"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:observer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.observer.description"
+    },
+    "icon": {
+      "id": "minecraft:observer"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.observer.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/blood"
+}

@@ -22,7 +22,7 @@ public final class Descriptions {
         VALUES.put("minecraft:water", "Вода переносит сущности и поддерживает водные растения.");
         VALUES.put("minecraft:lava", "Лава обжигает всё, что с ней соприкасается.");
         VALUES.put("minecraft:glass", "Стекло пропускает свет, но не защищает от падения.");
-        VALUES.put("minecraft:iron_block", "Железный блок используется для декорациях и редстоун-схем.");
+        VALUES.put("minecraft:iron_block", "Железный блок используют для построек и редстоун-схем.");
         VALUES.put("minecraft:obsidian", "Обсидиан устойчив к взрывам и нужен для порталов.");
         VALUES.put("minecraft:nether_portal", "Портал в Нижний мир.");
         VALUES.put("minecraft:end_portal", "Портал в Край.");
@@ -40,12 +40,39 @@ public final class Descriptions {
         VALUES.put("minecraft:blaze", "Блэйз летает и стреляет огненными шарами.");
         VALUES.put("minecraft:ghast", "Гаст стреляёт огненными шарами над пропастью.");
         VALUES.put("minecraft:player", "Игрок — участник мира со своими предметами и состоянием.");
+        VALUES.put("minecraft:redstone_block", "Редстоун-блок постоянно отдаёт сигнал силы 15.");
+        VALUES.put("minecraft:redstone_torch", "Редстоун-факел инвертирует сигнал и зажигается без питания.");
+        VALUES.put("minecraft:repeater", "Повторитель усиливает сигнал и задаёт задержку.");
+        VALUES.put("minecraft:comparator", "Компаратор сравнивает сигналы и содержимое контейнеров.");
+        VALUES.put("minecraft:observer", "Наблюдатель реагирует на изменение блока перед ним.");
+        VALUES.put("minecraft:piston", "Поршень превращает редстоун-сигнал в движение.");
+        VALUES.put("minecraft:sticky_piston", "Липкий поршень может тянуть блоки обратно.");
+        VALUES.put("minecraft:dropper", "Раздатчик похож на диспенсер, но не ставит блоки.");
+        VALUES.put("minecraft:hopper", "Воронка перемещает предметы между контейнерами.");
+        VALUES.put("minecraft:tnt", "TNT взрывается от огня или редстоун-сигнала.");
+        VALUES.put("minecraft:bookshelf", "Книжная полка усиливает действие стола зачарования.");
+        VALUES.put("minecraft:ender_chest", "Эндерсундук имеет общее содержимое для всех эндерсундуков.");
+        VALUES.put("minecraft:anvil", "Наковальня ремонтирует и переименовывает предметы.");
+        VALUES.put("minecraft:beacon", "Маяк даёт эффекты игрокам поблизости.");
+        VALUES.put("minecraft:netherrack", "Незерак — пористый камень Нижнего мира.");
+        VALUES.put("minecraft:end_stone", "Камень Края образует платформы Края.");
+        VALUES.put("minecraft:sand", "Песок падает, если под ним нет опоры.");
+        VALUES.put("minecraft:gravel", "Гравий можно разобрать лопатой и иногда найти кремень.");
+        VALUES.put("minecraft:diamond_block", "Алмазный блок используют для построек и хранения алмазов.");
+        VALUES.put("minecraft:iron_golem", "Железный голем защищает жителей деревни.");
+        VALUES.put("minecraft:witch", "Ведьма кидает зелья и может телепортироваться.");
+        VALUES.put("minecraft:pillager", "Пиллагер атакует из лука и участвует в рейдах.");
+        VALUES.put("minecraft:ender_dragon", "Эндер-дракон — босс Края.");
+        VALUES.put("minecraft:wither", "Уизер — босс с тремя головами и сильными атаками.");
+        VALUES.put("minecraft:slime", "Слизень делится на меньшие слизии при смерти.");
+        VALUES.put("minecraft:rabbit", "Кролик прыгает и иногда оставляет кроличью лапку.");
         VALUES.put("conductivity:actformator", "Актформатор работает как раздатчик, а модули меняют его поведение.");
         VALUES.put("conductivity:glue_patch", "Клей позволяет проводить редстоун по стенам и потолку.");
         VALUES.put("conductivity:function_cell", "Ячейка функции — базовый материал для модулей.");
         VALUES.put("conductivity:glue_clot", "Сгусток клея наносит клей или превращается в эффект «Клейкий».");
         VALUES.put("conductivity:particle_analyzer", "Анализатор частиц показывает сведения о блоках и существах.");
         VALUES.put("conductivity:sound_effect_module", "Модуль заставляет Актформатор проигрывать звук предмета.");
+        VALUES.put("conductivity:electromagnet", "Электромагнит поглощает редстоун-сигнал вместо того, чтобы его передавать.");
     }
 
     private Descriptions() {

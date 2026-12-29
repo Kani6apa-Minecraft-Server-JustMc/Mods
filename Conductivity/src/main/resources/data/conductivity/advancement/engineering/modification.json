@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#conductivity:modules"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.modification.description"
+    },
+    "icon": {
+      "id": "conductivity:function_cell"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.modification.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/difference"
+}

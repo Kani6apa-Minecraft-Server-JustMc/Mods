@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {
+        "item": {
+          "items": "conductivity:glue_clot"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.strong_drink.description"
+    },
+    "icon": {
+      "id": "conductivity:glue_clot"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.strong_drink.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/blood"
+}
