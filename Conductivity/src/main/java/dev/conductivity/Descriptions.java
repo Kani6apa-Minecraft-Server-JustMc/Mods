@@ -73,6 +73,10 @@ public final class Descriptions {
         VALUES.put("conductivity:particle_analyzer", "Анализатор частиц показывает сведения о блоках и существах.");
         VALUES.put("conductivity:sound_effect_module", "Модуль заставляет Актформатор проигрывать звук предмета.");
         VALUES.put("conductivity:electromagnet", "Электромагнит поглощает редстоун-сигнал вместо того, чтобы его передавать.");
+        VALUES.put("conductivity:mechanical_sword", "Механический меч с слотом модуля; редстоун рядом ослабляет удары.");
+        VALUES.put("conductivity:sword_module", "Модуль меча «Сносный» ускоряет атаки и накладывает эффект «Комбо».");
+        VALUES.put("conductivity:breaker_module", "Модуль «Разрушитель легенд» заставляет актформатор ломать блок инструментом.");
+        VALUES.put("conductivity:recipe_template", "Шаблон открывает рецепт нового предмета после натягивания.");
     }
 
     private Descriptions() {

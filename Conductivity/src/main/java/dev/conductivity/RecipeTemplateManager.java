@@ -38,6 +38,8 @@ public final class RecipeTemplateManager {
         lock("glue_clot", ConductivityMod.GLUE_CLOT);
         lock("particle_analyzer", ConductivityMod.PARTICLE_ANALYZER);
         lock("sound_effect_module", ConductivityMod.SOUND_EFFECT_MODULE);
+        lock("mechanical_sword", ConductivityMod.MECHANICAL_SWORD);
+        lock("breaker_module", ConductivityMod.BREAKER_MODULE);
     }
 
     private static synchronized void lock(String recipe, Item result) {

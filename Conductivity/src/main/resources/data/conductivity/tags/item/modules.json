@@ -1,5 +1,8 @@
 {
+  "replace": false,
   "values": [
-    "conductivity:sound_effect_module"
+    "conductivity:sound_effect_module",
+    "conductivity:sword_module",
+    "conductivity:breaker_module"
   ]
 }

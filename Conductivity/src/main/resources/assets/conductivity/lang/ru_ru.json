@@ -40,5 +40,20 @@
   "message.conductivity.no_laboratory": "Координаты лаборатории пока неизвестны",
   "block.conductivity.laboratory_spawner": "Спавнер бризов",
   "entity.conductivity.laboratory_breeze": "Лабораторный бриз",
-  "jukebox_song.conductivity.deja_vu": "Дежавю - Ты"
+  "jukebox_song.conductivity.deja_vu": "Дежавю - Ты",
+  "item.conductivity.mechanical_sword": "Механический меч",
+  "item.conductivity.sword_module": "Модуль меча «Сносный»",
+  "item.conductivity.breaker_module": "Модуль «Разрушитель легенд»",
+  "effect.conductivity.combo": "Комбо",
+  "item.conductivity.sword.module": "Модуль: %s",
+  "item.conductivity.mechanical_sword.redstone": "Редстоун рядом с игроком ослабляет удары меча",
+  "message.conductivity.slot_locked": "Этот слот заблокирован модулем",
+  "message.conductivity.module_already_installed": "Этот модуль уже установлен",
+  "message.conductivity.modules_incompatible": "Эти модули несовместимы",
+  "item.conductivity.mechanical_sword.description": "Меч с одним слотом модуля. Редстоун рядом ослабляет удары.",
+  "item.conductivity.sword_module.description": "Удваивает скорость атаки и накладывает эффект «Комбо».",
+  "item.conductivity.breaker_module.description": "Актформатор ломает блок перед собой с расходом прочности инструмента.",
+  "gamerule.conductivity.piston_block_entities": "Поршни двигают блоки с блоками сущностей",
+  "message.conductivity.module_not_compatible": "Этот модуль нельзя установить в актформатор",
+  "tag.item.conductivity.modules": "Модули"
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RPR",
+    "CFC",
+    "RGR"
+  ],
+  "key": {
+    "R": "minecraft:redstone_torch",
+    "P": "minecraft:repeater",
+    "C": "minecraft:copper_chain",
+    "F": "conductivity:function_cell",
+    "G": "minecraft:clock"
+  },
+  "result": {
+    "id": "conductivity:sword_module"
+  }
+}

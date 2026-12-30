@@ -56,9 +56,33 @@ public class ConductivityMod implements ModInitializer {
     public static final Item SOUND_EFFECT_MODULE = registerItem("sound_effect_module",
             new Item(itemProperties("sound_effect_module").stacksTo(16)));
 
+    public static final Identifier SWORD_MODULE_SPEED_ID = Identifier.fromNamespaceAndPath(MOD_ID, "sword_module_speed");
+    public static final String SWORD_MODULE_ID = MOD_ID + ":sword_module";
+    public static final Holder<MobEffect> COMBO = Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(MOD_ID, "combo"), new ComboEffect());
+    public static final net.minecraft.world.level.gamerules.GameRule<Boolean> PISTON_BLOCK_ENTITIES =
+            net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder.forBoolean(false)
+                    .category(net.minecraft.world.level.gamerules.GameRuleCategory.MISC)
+                    .buildAndRegister(Identifier.fromNamespaceAndPath(MOD_ID, "piston_block_entities"));
+    public static final Item MECHANICAL_SWORD = registerItem("mechanical_sword",
+            new MechanicalSwordItem(itemProperties("mechanical_sword").stacksTo(1)
+                    .durability(250).repairable(net.minecraft.tags.ItemTags.IRON_TOOL_MATERIALS)
+                    .attributes(swordAttributes())
+                    .component(net.minecraft.core.component.DataComponents.WEAPON,
+                            new net.minecraft.world.item.component.Weapon(1))));
+    public static final Item SWORD_MODULE = registerItem("sword_module",
+            new SwordModule(itemProperties("sword_module").stacksTo(1)));
+    public static final Item BREAKER_MODULE = registerItem("breaker_module",
+            new BreakerModule(itemProperties("breaker_module").stacksTo(1)));
+
     public static final Block ACTFORMATOR = registerBlock("actformator",
             new ActformatorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.PUSH_PULL)
                     .setId(blockKey("actformator"))), true);
+    public static final BlockEntityType<ActformatorBlockEntity> ACTFORMATOR_ENTITY_TYPE = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, MOD_ID + ":actformator",
+            new BlockEntityType<>(ActformatorBlockEntity::new, Set.of(ACTFORMATOR)));
+
     public static final Block GLUE_PATCH = registerBlock("glue_patch",
             new GluePatchBlock(BlockBehaviour.Properties.of().setId(blockKey("glue_patch"))
                     .noCollision().noOcclusion().instabreak()
@@ -105,6 +129,19 @@ public class ConductivityMod implements ModInitializer {
     public static final PlayerTrigger DOOR_MECHANISM = (PlayerTrigger) Registry.register(
             BuiltInRegistries.TRIGGER_TYPES, MOD_ID + ":door_mechanism", new PlayerTrigger());
 
+    private static net.minecraft.world.item.component.ItemAttributeModifiers swordAttributes() {
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                        new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID,
+                                6.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                        net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED,
+                        new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_SPEED_ID,
+                                -2.4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                        net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .build();
+    }
+
     private static ResourceKey<Block> blockKey(String name) {
         return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
     }
@@ -133,6 +170,8 @@ public class ConductivityMod implements ModInitializer {
     @Override
     public void onInitialize() {
         PayloadTypeRegistry.clientboundPlay().register(AnalysisPayload.TYPE, AnalysisPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SwordMenuPayload.TYPE, SwordMenuPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ActformatorMenuPayload.TYPE, ActformatorMenuPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RecordedSoundPayload.TYPE, RecordedSoundPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(RecordedSoundPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> DejaVuDiscManager.record(context.player(), payload)));
@@ -151,6 +190,9 @@ public class ConductivityMod implements ModInitializer {
             output.accept(ACTFORMATOR);
             output.accept(GLUE_CLOT);
             output.accept(SOUND_EFFECT_MODULE);
+            output.accept(MECHANICAL_SWORD);
+            output.accept(SWORD_MODULE);
+            output.accept(BREAKER_MODULE);
             output.accept(ELECTROMAGNET);
             output.accept(DEJA_VU_DISC);
         });

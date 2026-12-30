@@ -5,6 +5,10 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "CraftingMenuMixin",
+    "ContainerClickMixin",
+    "ItemStackMixin",
+    "PistonBaseBlockMixin",
+    "PistonMovingBlockEntityMixin",
     "JukeboxBlockEntityMixin"
   ],
   "client": [
