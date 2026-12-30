@@ -99,7 +99,7 @@ public class ElectromagnetBlock extends Block {
                 BlockPos pos = center.relative(direction, distance);
                 BlockState state = level.getBlockState(pos);
                 if (!(state.getBlock() instanceof RedstoneWireBlock)) break;
-                int power = Math.min(15, distance - 1);
+                int power = Math.max(0, 16 - distance);
                 if (state.getValue(RedstoneWireBlock.POWER) != power) {
                     level.setBlock(pos, state.setValue(RedstoneWireBlock.POWER, power), Block.UPDATE_CLIENTS);
                 }

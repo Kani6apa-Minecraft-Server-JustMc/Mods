@@ -28,5 +28,17 @@
   "advancements.conductivity.engineering.modification.title": "Модификация",
   "advancements.conductivity.engineering.modification.description": "Создайте любой модуль",
   "advancements.conductivity.engineering.dark_twin.title": "Тёмный двойник",
-  "advancements.conductivity.engineering.dark_twin.description": "Создайте электромагнит"
+  "advancements.conductivity.engineering.dark_twin.description": "Создайте электромагнит",
+  "item.conductivity.laboratory_map": "Карта заброшенной лаборатории",
+  "item.conductivity.laboratory_map.description": "Указывает путь к входу в заброшенную лабораторию",
+  "item.conductivity.deja_vu_disc": "Музыкальная пластинка",
+  "item.conductivity.deja_vu_disc.description": "Дежавю - Ты",
+  "item.conductivity.deja_vu_disc.recording": "Записывает звуки из инвентаря за последние 2 минуты",
+  "item.conductivity.recipe_template": "Шаблон рецепта",
+  "item.conductivity.recipe_template.result": "Рецепт: %s",
+  "message.conductivity.recipe_learned": "Изучен рецепт...",
+  "message.conductivity.no_laboratory": "Координаты лаборатории пока неизвестны",
+  "block.conductivity.laboratory_spawner": "Спавнер бризов",
+  "entity.conductivity.laboratory_breeze": "Лабораторный бриз",
+  "jukebox_song.conductivity.deja_vu": "Дежавю - Ты"
 }

@@ -74,6 +74,10 @@ public class ActformatorBlock extends DispenserBlock {
             return;
         }
         ItemStack stack = dispenser.getItem(slot);
+        if (stack.is(ConductivityMod.DEJA_VU_DISC)) {
+            if (!DejaVuDiscManager.playNext(level, pos, stack)) level.levelEvent(1001, pos, 0);
+            return;
+        }
         SoundEvent sound = SoundEffectModule.soundOf(stack);
         if (sound == null) return;
         level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0f, 1.0f);
