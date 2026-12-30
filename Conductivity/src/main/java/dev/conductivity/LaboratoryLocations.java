@@ -34,15 +34,33 @@ public final class LaboratoryLocations extends SavedData {
     }
 
     public synchronized void add(BlockPos pos) {
-        long[] current = tag.getLongArray("Entrances").orElse(new long[0]);
-        for (long value : current) {
-            if (BlockPos.of(value).equals(pos)) return;
+        addLong("Entrances", pos.asLong());
+    }
+
+    public synchronized void addRoom(BlockPos origin) {
+        addLong("Rooms", origin.asLong());
+    }
+
+    private void addLong(String key, long value) {
+        long[] current = tag.getLongArray(key).orElse(new long[0]);
+        for (long existing : current) {
+            if (existing == value) return;
         }
         long[] updated = new long[current.length + 1];
         System.arraycopy(current, 0, updated, 0, current.length);
-        updated[current.length] = pos.asLong();
-        tag.putLongArray("Entrances", updated);
+        updated[current.length] = value;
+        tag.putLongArray(key, updated);
         setDirty();
+    }
+
+    public synchronized boolean isInsideLaboratory(BlockPos pos) {
+        for (long value : tag.getLongArray("Rooms").orElse(new long[0])) {
+            BlockPos origin = BlockPos.of(value);
+            if (pos.getX() >= origin.getX() && pos.getX() <= origin.getX() + 8
+                    && pos.getY() >= origin.getY() && pos.getY() <= origin.getY() + 2
+                    && pos.getZ() >= origin.getZ() && pos.getZ() <= origin.getZ() + 14) return true;
+        }
+        return false;
     }
 
     public synchronized BlockPos nearest(BlockPos from) {

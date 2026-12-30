@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "boiling=false,powered=false": {
+      "model": "conductivity:block/resistor"
+    },
+    "boiling=false,powered=true": {
+      "model": "conductivity:block/resistor_powered"
+    },
+    "boiling=true,powered=false": {
+      "model": "conductivity:block/resistor_powered"
+    },
+    "boiling=true,powered=true": {
+      "model": "conductivity:block/resistor_powered"
+    }
+  }
+}

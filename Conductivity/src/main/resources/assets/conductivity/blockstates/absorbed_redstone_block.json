@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "conductivity:block/absorbed_redstone_block"
+    }
+  }
+}

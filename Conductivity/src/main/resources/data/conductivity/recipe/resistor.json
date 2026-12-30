@@ -12,6 +12,6 @@
     "M": "minecraft:lodestone"
   },
   "result": {
-    "id": "conductivity:electromagnet"
+    "id": "conductivity:resistor"
   }
 }

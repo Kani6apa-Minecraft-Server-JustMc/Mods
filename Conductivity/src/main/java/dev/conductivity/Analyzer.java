@@ -142,6 +142,7 @@ public final class Analyzer {
             case "waterlogged" -> Component.literal("Вода");
             case "facing" -> Component.literal("Направление");
             case "powered" -> Component.literal("Питание");
+            case "boiling" -> Component.literal("Кипение");
             case "age" -> Component.literal("Возраст");
             case "level" -> Component.literal("Уровень");
             case "half" -> Component.literal("Половина");

@@ -101,7 +101,9 @@ public final class LaboratoryStructure extends Structure {
                                 RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pos) {
             buildRoom(level, chunkBox);
             if (chunkPos.equals(ChunkPos.containing(origin))) {
-                LaboratoryLocations.get(level.getLevel()).add(origin.offset(4, 0, 16));
+                LaboratoryLocations locations = LaboratoryLocations.get(level.getLevel());
+                locations.add(origin.offset(4, 0, 16));
+                locations.addRoom(origin);
             }
         }
 
@@ -184,12 +186,23 @@ public final class LaboratoryStructure extends Structure {
                     default -> Items.COBBLESTONE;
                 };
                 int count = item == Items.IRON_INGOT ? 1 + random.nextInt(2) : 1 + random.nextInt(4);
-                barrel.setItem(random.nextInt(barrel.getContainerSize()), new ItemStack(item, count));
+                putInEmptySlot(barrel, new ItemStack(item, count));
             }
             if (random.nextFloat() < 0.18f) {
-                barrel.setItem(random.nextInt(barrel.getContainerSize()), new ItemStack(ConductivityMod.DEJA_VU_DISC));
+                putInEmptySlot(barrel, new ItemStack(ConductivityMod.DEJA_VU_DISC));
+            }
+            if (random.nextFloat() < 0.12f) {
+                putInEmptySlot(barrel, new ItemStack(ConductivityMod.PULSE_ARMOR_TRIM_TEMPLATE));
             }
             barrel.setChanged();
+        }
+
+        private void putInEmptySlot(BarrelBlockEntity barrel, ItemStack stack) {
+            for (int slot = 0; slot < barrel.getContainerSize(); slot++) {
+                if (!barrel.getItem(slot).isEmpty()) continue;
+                barrel.setItem(slot, stack);
+                return;
+            }
         }
 
         private void fillChest(WorldGenLevel level, BoundingBox chunkBox, BlockPos pos) {

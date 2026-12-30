@@ -8,7 +8,7 @@
   ],
   "key": {
     "D": "minecraft:diamond",
-    "E": "conductivity:electromagnet",
+    "E": "conductivity:resistor",
     "I": "minecraft:iron_ingot",
     "C": "conductivity:function_cell",
     "B": "minecraft:breeze_rod"

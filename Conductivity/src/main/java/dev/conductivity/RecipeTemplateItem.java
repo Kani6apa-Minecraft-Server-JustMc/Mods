@@ -58,6 +58,7 @@ public class RecipeTemplateItem extends Item {
             var key = RecipeTemplateManager.getRecipeKey(stack);
             if (key != null && !RecipeTemplateManager.isKnown(player, key)) {
                 RecipeTemplateManager.learn(player, key);
+                ConductivityMod.RECIPE_LEARNED.trigger(player);
                 level.playSound(null, entity.blockPosition(), SoundEvents.ITEM_BREAK.value(),
                         SoundSource.PLAYERS, 1.0f, 1.0f);
                 if (level instanceof ServerLevel serverLevel) {

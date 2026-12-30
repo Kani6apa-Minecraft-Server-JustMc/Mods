@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "conductivity:block/electromagnet_powered"
+    "all": "conductivity:block/resistor"
   }
 }

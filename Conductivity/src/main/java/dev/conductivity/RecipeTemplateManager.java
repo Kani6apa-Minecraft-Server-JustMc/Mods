@@ -34,7 +34,7 @@ public final class RecipeTemplateManager {
         if (defaultsRegistered) return;
         defaultsRegistered = true;
         lock("actformator", ConductivityMod.ACTFORMATOR.asItem());
-        lock("electromagnet", ConductivityMod.ELECTROMAGNET.asItem());
+        lock("resistor", ConductivityMod.RESISTOR.asItem());
         lock("glue_clot", ConductivityMod.GLUE_CLOT);
         lock("particle_analyzer", ConductivityMod.PARTICLE_ANALYZER);
         lock("sound_effect_module", ConductivityMod.SOUND_EFFECT_MODULE);

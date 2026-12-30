@@ -72,11 +72,29 @@ public final class Descriptions {
         VALUES.put("conductivity:glue_clot", "Сгусток клея наносит клей или превращается в эффект «Клейкий».");
         VALUES.put("conductivity:particle_analyzer", "Анализатор частиц показывает сведения о блоках и существах.");
         VALUES.put("conductivity:sound_effect_module", "Модуль заставляет Актформатор проигрывать звук предмета.");
-        VALUES.put("conductivity:electromagnet", "Электромагнит поглощает редстоун-сигнал вместо того, чтобы его передавать.");
+        VALUES.put("conductivity:resistor", "Резистор поглощает сигнал соседнего редстоун-блока; два блока рядом могут вызвать перегрев и взрыв.");
+        VALUES.put("conductivity:absorbed_redstone_block", "Поглощённый резистором редстоун-блок потемнел и не передаёт сигнал.");
+        VALUES.put("conductivity:laboratory_spawner", "Старый спавнер бризов из заброшенной лаборатории.");
+        VALUES.put("conductivity:laboratory_breeze", "Лабораторный бриз не оставляет предметов и опыта после гибели.");
+        VALUES.put("conductivity:pulse_armor_trim_smithing_template", "Шаблон отделки брони «Импульс» с молниеподобным узором.");
         VALUES.put("conductivity:mechanical_sword", "Механический меч с слотом модуля; редстоун рядом ослабляет удары.");
         VALUES.put("conductivity:sword_module", "Модуль меча «Сносный» ускоряет атаки и накладывает эффект «Комбо».");
         VALUES.put("conductivity:breaker_module", "Модуль «Разрушитель легенд» заставляет актформатор ломать блок инструментом.");
         VALUES.put("conductivity:recipe_template", "Шаблон открывает рецепт нового предмета после натягивания.");
+        VALUES.put("minecraft:barrel", "Бочка хранит предметы и иногда содержит находки заброшенной лаборатории.");
+        VALUES.put("minecraft:calcite", "Кальцит образует ровный пол старых лабораторных комнат.");
+        VALUES.put("minecraft:polished_diorite", "Полированный диорит используется в нижнем слое лабораторных стен.");
+        VALUES.put("minecraft:stone_bricks", "Каменные кирпичи образуют стены заброшенной лаборатории.");
+        VALUES.put("minecraft:cracked_stone_bricks", "Потрескавшиеся кирпичи придают лаборатории заброшенный вид.");
+        VALUES.put("minecraft:cobweb", "Паутина напоминает о том, что лаборатория давно не использовалась.");
+        VALUES.put("minecraft:vine", "Лианы постепенно зарастают заброшенные постройки.");
+        VALUES.put("minecraft:brewing_stand", "Станок для варки зелий можно найти среди лабораторного декора.");
+        VALUES.put("minecraft:cauldron", "Котёл используется для варки зелий и хранения жидкостей.");
+        VALUES.put("minecraft:lectern", "Кафедра служит подставкой для книги.");
+        VALUES.put("minecraft:chiseled_bookshelf", "Резная книжная полка хранит книги и декор.");
+        VALUES.put("minecraft:quartz_block", "Кварцевый блок используется в мебели лаборатории.");
+        VALUES.put("minecraft:quartz_stairs", "Кварцевая ступенька может образовывать необычную лабораторную мебель.");
+        VALUES.put("minecraft:cobblestone_stairs", "Булыжная ступенька используется как простой стул в лаборатории.");
     }
 
     private Descriptions() {

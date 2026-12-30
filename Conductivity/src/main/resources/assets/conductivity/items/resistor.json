@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "conductivity:item/electromagnet"
+    "model": "conductivity:item/resistor"
   }
 }

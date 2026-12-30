@@ -17,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
@@ -87,9 +88,15 @@ public class ConductivityMod implements ModInitializer {
             new GluePatchBlock(BlockBehaviour.Properties.of().setId(blockKey("glue_patch"))
                     .noCollision().noOcclusion().instabreak()
                     .sound(SoundType.SLIME_BLOCK).friction(0.8f).noLootTable()), false);
-    public static final Block ELECTROMAGNET = registerBlock("electromagnet",
-            new ElectromagnetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_BLOCK)
-                    .setId(blockKey("electromagnet"))), true);
+    public static final Block RESISTOR = registerBlock("resistor",
+            new ResistorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_BLOCK)
+                    .setId(blockKey("resistor"))), true);
+    public static final BlockEntityType<ResistorBlockEntity> RESISTOR_ENTITY_TYPE = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, MOD_ID + ":resistor",
+            new BlockEntityType<>(ResistorBlockEntity::new, Set.of(RESISTOR)));
+    public static final Block ABSORBED_REDSTONE_BLOCK = registerBlock("absorbed_redstone_block",
+            new AbsorbedRedstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_BLOCK)
+                    .setId(blockKey("absorbed_redstone_block"))), false);
     public static final Block LAB_SPAWNER = registerBlock("laboratory_spawner",
             new LaboratorySpawnerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPAWNER)
                     .setId(blockKey("laboratory_spawner")).strength(40.0f).noLootTable()), false);
@@ -114,6 +121,9 @@ public class ConductivityMod implements ModInitializer {
             itemProperties("deja_vu_disc").stacksTo(1).jukeboxPlayable(DEJA_VU_SONG)));
     public static final Item RECIPE_TEMPLATE = registerItem("recipe_template",
             new RecipeTemplateItem(itemProperties("recipe_template").stacksTo(16)));
+    public static final Item PULSE_ARMOR_TRIM_TEMPLATE = registerItem("pulse_armor_trim_smithing_template",
+            net.minecraft.world.item.SmithingTemplateItem.createArmorTrimTemplate(
+                    itemProperties("pulse_armor_trim_smithing_template").stacksTo(1)));
     public static final Holder<MapDecorationType> LABORATORY_MAP_MARKER = Registry.registerForHolder(
             BuiltInRegistries.MAP_DECORATION_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "laboratory"),
             new MapDecorationType(Identifier.fromNamespaceAndPath(MOD_ID, "laboratory"), false, true));
@@ -128,6 +138,12 @@ public class ConductivityMod implements ModInitializer {
             BuiltInRegistries.TRIGGER_TYPES, MOD_ID + ":redstone_signal", new PlayerTrigger());
     public static final PlayerTrigger DOOR_MECHANISM = (PlayerTrigger) Registry.register(
             BuiltInRegistries.TRIGGER_TYPES, MOD_ID + ":door_mechanism", new PlayerTrigger());
+    public static final PlayerTrigger LABORATORY_ENTER = (PlayerTrigger) Registry.register(
+            BuiltInRegistries.TRIGGER_TYPES, MOD_ID + ":laboratory_enter", new PlayerTrigger());
+    public static final PlayerTrigger RECIPE_LEARNED = (PlayerTrigger) Registry.register(
+            BuiltInRegistries.TRIGGER_TYPES, MOD_ID + ":recipe_learned", new PlayerTrigger());
+    public static final PlayerTrigger DEJA_VU_DISC_ACQUIRED = (PlayerTrigger) Registry.register(
+            BuiltInRegistries.TRIGGER_TYPES, MOD_ID + ":deja_vu_disc_acquired", new PlayerTrigger());
 
     private static net.minecraft.world.item.component.ItemAttributeModifiers swordAttributes() {
         return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
@@ -193,7 +209,7 @@ public class ConductivityMod implements ModInitializer {
             output.accept(MECHANICAL_SWORD);
             output.accept(SWORD_MODULE);
             output.accept(BREAKER_MODULE);
-            output.accept(ELECTROMAGNET);
+            output.accept(RESISTOR);
             output.accept(DEJA_VU_DISC);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
@@ -203,6 +219,7 @@ public class ConductivityMod implements ModInitializer {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
             output.accept(FUNCTION_CELL);
             output.accept(RECIPE_TEMPLATE);
+            output.accept(PULSE_ARMOR_TRIM_TEMPLATE);
         });
     }
 
@@ -211,6 +228,11 @@ public class ConductivityMod implements ModInitializer {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (hasRedstoneSignal(player)) REDSTONE_SIGNAL.trigger(player);
             if (hasDoorMechanism(player)) DOOR_MECHANISM.trigger(player);
+            if (player.level() instanceof ServerLevel level
+                    && LaboratoryLocations.get(level).isInsideLaboratory(player.blockPosition())) {
+                LABORATORY_ENTER.trigger(player);
+            }
+            if (DejaVuDiscItem.hasInInventory(player)) DEJA_VU_DISC_ACQUIRED.trigger(player);
         }
     }
 
