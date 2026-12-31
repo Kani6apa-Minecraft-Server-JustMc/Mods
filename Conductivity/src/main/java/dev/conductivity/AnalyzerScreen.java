@@ -10,10 +10,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -39,13 +43,20 @@ public class AnalyzerScreen extends Screen {
         Entity entity = null;
         if ("block".equals(payload.kind()) && payload.blockState() != null) {
             BlockState state = NbtUtils.readBlockState(minecraft.level.holderLookup(Registries.BLOCK), payload.blockState());
-            entity = FallingBlockEntity.fall(minecraft.level, BlockPos.ZERO, state);
+            FallingBlockEntity fallingBlock = new FallingBlockEntity(EntityTypes.FALLING_BLOCK, minecraft.level);
+            BlockPos modelPos = minecraft.player == null ? BlockPos.ZERO : minecraft.player.blockPosition();
+            fallingBlock.recreateFromPacket(new ClientboundAddEntityPacket(
+                    1, java.util.UUID.randomUUID(), modelPos.getX() + 0.5, modelPos.getY(), modelPos.getZ() + 0.5,
+                    0, 0, EntityTypes.FALLING_BLOCK, Block.getId(state), Vec3.ZERO, 0));
+            entity = fallingBlock;
         } else if (payload.entityId() != null) {
             entity = minecraft.level.getEntity(payload.entityId());
         }
         if (entity == null) return null;
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
-        EntityRenderState state = dispatcher.getRenderer(entity).createRenderState(entity, 1.0f);
+        var renderer = dispatcher.getRenderer(entity);
+        if (renderer == null) return null;
+        EntityRenderState state = renderer.createRenderState(entity, 1.0f);
         state.shadowPieces.clear();
         state.outlineColor = 0;
         return state;
