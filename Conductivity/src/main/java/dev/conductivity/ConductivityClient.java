@@ -10,7 +10,7 @@ public class ConductivityClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(AnalysisPayload.TYPE, (payload, context) ->
-                context.client().setScreenAndShow(new AnalyzerScreen(payload)));
+                context.client().gui.setScreen(new AnalyzerScreen(payload)));
         ClientPlayNetworking.registerGlobalReceiver(SwordMenuPayload.TYPE, (payload, context) -> {
             if (context.client().player == null) return;
             var player = context.client().player;

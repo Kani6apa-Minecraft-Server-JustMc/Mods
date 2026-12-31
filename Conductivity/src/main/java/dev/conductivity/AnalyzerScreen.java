@@ -1,23 +1,19 @@
 package dev.conductivity;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.FallingBlockRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.item.FallingBlockEntity;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -26,7 +22,6 @@ public class AnalyzerScreen extends Screen {
     private static final int PANEL_HEIGHT = 240;
 
     private final AnalysisPayload payload;
-    private final EntityRenderState renderState;
     private float rotation;
     private int scroll;
     private int maxScroll;
@@ -34,24 +29,28 @@ public class AnalyzerScreen extends Screen {
     public AnalyzerScreen(AnalysisPayload payload) {
         super(Component.literal("Анализатор частиц"));
         this.payload = payload;
-        this.renderState = createRenderState(payload);
     }
 
     private static EntityRenderState createRenderState(AnalysisPayload payload) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) return null;
-        Entity entity = null;
         if ("block".equals(payload.kind()) && payload.blockState() != null) {
-            BlockState state = NbtUtils.readBlockState(minecraft.level.holderLookup(Registries.BLOCK), payload.blockState());
-            FallingBlockEntity fallingBlock = new FallingBlockEntity(EntityTypes.FALLING_BLOCK, minecraft.level);
+            BlockState blockState = NbtUtils.readBlockState(minecraft.level.holderLookup(Registries.BLOCK), payload.blockState());
+            FallingBlockRenderState state = new FallingBlockRenderState();
+            state.entityType = EntityTypes.FALLING_BLOCK;
+            state.boundingBoxWidth = 1.0f;
+            state.boundingBoxHeight = 1.0f;
+            state.movingBlockRenderState.blockState = blockState;
             BlockPos modelPos = minecraft.player == null ? BlockPos.ZERO : minecraft.player.blockPosition();
-            fallingBlock.recreateFromPacket(new ClientboundAddEntityPacket(
-                    1, java.util.UUID.randomUUID(), modelPos.getX() + 0.5, modelPos.getY(), modelPos.getZ() + 0.5,
-                    0, 0, EntityTypes.FALLING_BLOCK, Block.getId(state), Vec3.ZERO, 0));
-            entity = fallingBlock;
-        } else if (payload.entityId() != null) {
-            entity = minecraft.level.getEntity(payload.entityId());
+            state.movingBlockRenderState.blockPos = modelPos;
+            state.movingBlockRenderState.randomSeedPos = modelPos;
+            state.movingBlockRenderState.biome = minecraft.level.getBiome(modelPos);
+            state.movingBlockRenderState.cardinalLighting = minecraft.level.cardinalLighting();
+            state.movingBlockRenderState.lightEngine = minecraft.level.getLightEngine();
+            return state;
         }
+        if (payload.entityId() == null) return null;
+        Entity entity = minecraft.level.getEntity(payload.entityId());
         if (entity == null) return null;
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
         var renderer = dispatcher.getRenderer(entity);
@@ -69,8 +68,9 @@ public class AnalyzerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        EntityRenderState renderState = createRenderState(payload);
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
         graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xC0101010);
@@ -92,7 +92,13 @@ public class AnalyzerScreen extends Screen {
             graphics.centeredText(this.font, Component.literal("Модель недоступна"),
                     modelX + modelSize / 2, modelY + modelSize / 2, 0xFFAAAAAA);
         }
+    }
 
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
         int textX = left + 120;
         int textY = top + 32;
         int textWidth = PANEL_WIDTH - 130;
