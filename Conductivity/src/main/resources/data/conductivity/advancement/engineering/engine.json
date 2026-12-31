@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:piston"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.engine.description"
+    },
+    "icon": {
+      "id": "minecraft:piston"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.engine.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/blood"
+}

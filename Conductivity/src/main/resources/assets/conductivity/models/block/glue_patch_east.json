@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "conductivity:block/glue_patch",
+    "glue": "conductivity:block/glue_patch"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        2,
+        2
+      ],
+      "to": [
+        16,
+        14,
+        14
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glue"
+        },
+        "up": {
+          "texture": "#glue"
+        },
+        "north": {
+          "texture": "#glue"
+        },
+        "south": {
+          "texture": "#glue"
+        },
+        "west": {
+          "texture": "#glue"
+        },
+        "east": {
+          "texture": "#glue"
+        }
+      }
+    }
+  ]
+}

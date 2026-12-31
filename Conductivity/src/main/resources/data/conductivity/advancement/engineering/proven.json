@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {},
+      "trigger": "conductivity:door_mechanism"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.proven.description"
+    },
+    "icon": {
+      "id": "minecraft:oak_door"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.proven.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/signal"
+}

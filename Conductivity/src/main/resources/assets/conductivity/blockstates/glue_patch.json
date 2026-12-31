@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "conductivity:block/glue_patch_down"
+    },
+    "facing=up": {
+      "model": "conductivity:block/glue_patch_up"
+    },
+    "facing=north": {
+      "model": "conductivity:block/glue_patch_north"
+    },
+    "facing=south": {
+      "model": "conductivity:block/glue_patch_south"
+    },
+    "facing=east": {
+      "model": "conductivity:block/glue_patch_east"
+    },
+    "facing=west": {
+      "model": "conductivity:block/glue_patch_west"
+    }
+  }
+}

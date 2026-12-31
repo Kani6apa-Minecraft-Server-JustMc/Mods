@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {
+        "items": [
+          {
+            "items": "conductivity:mechanical_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "conductivity:sword_module"
+    ]
+  }
+}

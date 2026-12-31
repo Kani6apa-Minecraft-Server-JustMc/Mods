@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {},
+      "trigger": "conductivity:recipe_learned"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.scientist.description"
+    },
+    "icon": {
+      "id": "conductivity:recipe_template"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.scientist.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/root"
+}

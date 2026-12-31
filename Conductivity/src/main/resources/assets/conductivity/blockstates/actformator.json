@@ -1,0 +1,180 @@
+{
+  "variants": {
+    "facing=down,triggered=false,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=false,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=false,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=false,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=true,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=true,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=true,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=down,triggered=true,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical",
+      "x": 180
+    },
+    "facing=east,triggered=false,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=false,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=false,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=false,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=true,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=true,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=true,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=east,triggered=true,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 90
+    },
+    "facing=north,triggered=false,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=false,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=false,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=false,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=true,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=true,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=true,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=north,triggered=true,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator"
+    },
+    "facing=south,triggered=false,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=false,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=false,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=false,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=true,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=true,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=true,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=south,triggered=true,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 180
+    },
+    "facing=up,triggered=false,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=false,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=false,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=false,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=true,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=true,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=true,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=up,triggered=true,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator_vertical"
+    },
+    "facing=west,triggered=false,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=false,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=false,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=false,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=true,sound_module=false,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=true,sound_module=false,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=true,sound_module=true,breaker_module=false": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    },
+    "facing=west,triggered=true,sound_module=true,breaker_module=true": {
+      "model": "conductivity:block/actformator",
+      "y": 270
+    }
+  }
+}

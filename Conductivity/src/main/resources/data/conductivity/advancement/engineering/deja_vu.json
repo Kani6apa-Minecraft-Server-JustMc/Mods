@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {},
+      "trigger": "conductivity:deja_vu_disc_acquired"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.deja_vu.description"
+    },
+    "icon": {
+      "id": "conductivity:deja_vu_disc"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.deja_vu.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/root"
+}

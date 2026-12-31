@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "conductivity:laboratory_map"
+  },
+  "max_uses": 8,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 10,
+    "id": "minecraft:emerald"
+  },
+  "xp": 5
+}

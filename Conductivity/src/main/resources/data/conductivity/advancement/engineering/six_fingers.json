@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "progress": {
+      "conditions": {},
+      "trigger": "conductivity:laboratory_enter"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.conductivity.engineering.six_fingers.description"
+    },
+    "icon": {
+      "id": "minecraft:quartz_block"
+    },
+    "title": {
+      "translate": "advancements.conductivity.engineering.six_fingers.title"
+    }
+  },
+  "requirements": [
+    [
+      "progress"
+    ]
+  ],
+  "parent": "conductivity:engineering/root"
+}
